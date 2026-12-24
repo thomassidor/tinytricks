@@ -87,6 +87,10 @@ updatethemes: allthemes install
 # Be sure to place this BEFORE `include` directives, if any.
 THIS_FILE := $(lastword $(MAKEFILE_LIST))
 
+# Where Rack saves the module screenshots (Rack.exe -t). Set RACK_USER_DIR if yours is elsewhere.
+RACK_USER_DIR ?= $(subst \,/,$(USERPROFILE))/Documents/Rack
+SCREENSHOT_DIR = $(RACK_USER_DIR)/screenshots/TinyTricks
+
 screenshots: module-screenshot combined-screenshots
 
 combined-screenshots:
@@ -106,48 +110,48 @@ combined-screenshots:
 
 module-screenshots:
 	# Clean up
-	rm -f /C/Users/mail/Documents/Rack/screenshots/TinyTricks/*
+	rm -f "$(SCREENSHOT_DIR)"/*
 	#Default theme
 	@$(MAKE) -f $(THIS_FILE) install
 	"/c/Program Files/VCV/Rack/Rack.exe" -t 2.f
 	mkdir -p module-screenshots/default
-	cp /C/Users/mail/Documents/Rack/screenshots/TinyTricks/* module-screenshots/default/
-	rm -f /C/Users/mail/Documents/Rack/screenshots/TinyTricks/*
+	cp "$(SCREENSHOT_DIR)"/* module-screenshots/default/
+	rm -f "$(SCREENSHOT_DIR)"/*
 	# River bed
 	sed -i 's/setSkin(0);/setSkin(1);/g' src/shared/shared.cpp
 	@$(MAKE) -f $(THIS_FILE) install
 	"/c/Program Files/VCV/Rack/Rack.exe" -t 2.f
 	mkdir -p module-screenshots/river-bed
-	cp /C/Users/mail/Documents/Rack/screenshots/TinyTricks/* module-screenshots/river-bed/
-	rm -f /C/Users/mail/Documents/Rack/screenshots/TinyTricks/*
+	cp "$(SCREENSHOT_DIR)"/* module-screenshots/river-bed/
+	rm -f "$(SCREENSHOT_DIR)"/*
 	# Shark
 	sed -i 's/setSkin(1);/setSkin(2);/g' src/shared/shared.cpp
 	@$(MAKE) -f $(THIS_FILE) install
 	"/c/Program Files/VCV/Rack/Rack.exe" -t 2.f
 	mkdir -p module-screenshots/shark
-	cp /C/Users/mail/Documents/Rack/screenshots/TinyTricks/* module-screenshots/shark/
-	rm -f /C/Users/mail/Documents/Rack/screenshots/TinyTricks/*
+	cp "$(SCREENSHOT_DIR)"/* module-screenshots/shark/
+	rm -f "$(SCREENSHOT_DIR)"/*
 	# Oxford blue
 	sed -i 's/setSkin(2);/setSkin(3);/g' src/shared/shared.cpp
 	@$(MAKE) -f $(THIS_FILE) install
 	"/c/Program Files/VCV/Rack/Rack.exe" -t 2.f
 	mkdir -p module-screenshots/oxford-blue
-	cp /C/Users/mail/Documents/Rack/screenshots/TinyTricks/* module-screenshots/oxford-blue/
-	rm -f /C/Users/mail/Documents/Rack/screenshots/TinyTricks/*
+	cp "$(SCREENSHOT_DIR)"/* module-screenshots/oxford-blue/
+	rm -f "$(SCREENSHOT_DIR)"/*
 	# Cod gray
 	sed -i 's/setSkin(3);/setSkin(4);/g' src/shared/shared.cpp
 	@$(MAKE) -f $(THIS_FILE) install
 	"/c/Program Files/VCV/Rack/Rack.exe" -t 2.f
 	mkdir -p module-screenshots/cod-gray
-	cp /C/Users/mail/Documents/Rack/screenshots/TinyTricks/* module-screenshots/cod-gray/
-	rm -f /C/Users/mail/Documents/Rack/screenshots/TinyTricks/*
+	cp "$(SCREENSHOT_DIR)"/* module-screenshots/cod-gray/
+	rm -f "$(SCREENSHOT_DIR)"/*
 	# Firefly
 	sed -i 's/setSkin(4);/setSkin(5);/g' src/shared/shared.cpp
 	@$(MAKE) -f $(THIS_FILE) install
 	"/c/Program Files/VCV/Rack/Rack.exe" -t 2.f
 	mkdir -p module-screenshots/firefly
-	cp /C/Users/mail/Documents/Rack/screenshots/TinyTricks/* module-screenshots/firefly/
-	rm -f /C/Users/mail/Documents/Rack/screenshots/TinyTricks/*
+	cp "$(SCREENSHOT_DIR)"/* module-screenshots/firefly/
+	rm -f "$(SCREENSHOT_DIR)"/*
 	# Revert back to default
 	sed -i 's/setSkin(5);/setSkin(0);/g' src/shared/shared.cpp
 	@$(MAKE) -f $(THIS_FILE) install
